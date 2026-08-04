@@ -59,13 +59,13 @@ export default function FeaturedCollection({ costumes }: Props) {
               The signature edit
             </p>
 
-            <h2 id="featured-heading" className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
+            <h2 id="featured-heading" className="mt-4 font-cinzel text-4xl leading-tight sm:text-5xl">
               Made to make an entrance.
             </h2>
 
             <p className="mt-5 leading-7 text-white/55">
-              A considered edit of remarkable pieces, selected for their craftsmanship, presence,
-              and unforgettable detail.
+              A considered edit of remarkable pieces, selected for their
+              craftsmanship, presence, and unforgettable detail.
             </p>
           </div>
 
@@ -98,7 +98,8 @@ export default function FeaturedCollection({ costumes }: Props) {
                 <span className="absolute left-5 top-5 z-20 rounded-full border border-white/12 bg-black/45 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#ffe477] backdrop-blur-md">
                   {costume.category}
                 </span>
-                {/* action buttons (wishlist + book) */}
+
+                {/* action buttons (wishlist + book) */}
                 <div className="absolute right-4 top-4 z-20 flex items-center gap-3 opacity-0 transition-all duration-350 group-hover:opacity-100">
                   <WishlistButton costumeId={costume.id} />
                   <Link
@@ -120,17 +121,22 @@ export default function FeaturedCollection({ costumes }: Props) {
                 <p className="mt-1 text-xl font-semibold text-[#ffd700]">
                   ₹{costume.price.toLocaleString("en-IN")} <span className="text-sm font-normal text-white/50">/ day</span>
                 </p>
-                <h3 className="mt-4 font-serif text-3xl text-white">{costume.name}</h3>
-                <div className="mt-6 flex items-center gap-4">
+
+                <h3 className="mt-4 font-serif text-3xl text-white">{costume.name}</h3>
+
+                <div className="mt-6 flex items-center gap-4">
                   <Link
                     href={`/costumes/${costume.id}`}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-[#ffd700] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
                   >
                     Discover this look <span aria-hidden="true">↗</span>
                   </Link>
-                  <Link                    href={`/booking?costumeId=${costume.id}`}
+
+                  <Link
+                    href={`/booking?costumeId=${costume.id}`}
                     className="hidden rounded-full border border-[#ffd700]/25 bg-transparent px-4 py-2 text-sm font-semibold text-[#ffd700] transition-colors duration-200 hover:bg-[#ffd700]/[0.06] sm:inline-flex"
-                  >                    Reserve
+                  >
+                    Reserve
                   </Link>
                 </div>
               </div>
@@ -144,6 +150,23 @@ export default function FeaturedCollection({ costumes }: Props) {
 
 function WishlistButton({ costumeId }: { costumeId: number }) {
   const [liked, setLiked] = useState(false);
-  return (
-    <button      aria-pressed={liked}      onClick={() => setLiked((s) => !s)}      title={liked ? "Remove from wishlist" : "Add to wishlist"}      className={`rounded-full p-2 transition-all duration-200 ${liked ? "bg-[#ffd700] text-black shadow-[0_10px_30px_rgba(255,215,0,0.22)]" : "bg-black/45 text-white/90 border border-white/6"}`}    >      {liked ? (        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="inline-block">          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-.9.9-.9-.9a5.5 5.5 0 1 0-7.8 7.8L12 20.9l8.7-8.5a5.5 5.5 0 0 0 0-7.8z" fill="currentColor" />        </svg>      ) : (        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="inline-block">          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-.9.9-.9-.9a5.5 5.5 0 1 0-7.8 7.8L12 20.9l8.7-8.5a5.5 5.5 0 0 0 0-7.8z" stroke="currentColor" fill="none" />        </svg>      )}    </button>  );
+
+  return (
+    <button
+      aria-pressed={liked}
+      onClick={() => setLiked((s) => !s)}
+      title={liked ? "Remove from wishlist" : "Add to wishlist"}
+      className={`rounded-full p-2 transition-all duration-200 ${liked ? "bg-[#ffd700] text-black shadow-[0_10px_30px_rgba(255,215,0,0.22)]" : "bg-black/45 text-white/90 border border-white/6"}`}
+    >
+      {liked ? (
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="inline-block">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-.9.9-.9-.9a5.5 5.5 0 1 0-7.8 7.8L12 20.9l8.7-8.5a5.5 5.5 0 0 0 0-7.8z" fill="currentColor" />
+        </svg>
+      ) : (
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="inline-block">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-.9.9-.9-.9a5.5 5.5 0 1 0-7.8 7.8L12 20.9l8.7-8.5a5.5 5.5 0 0 0 0-7.8z" stroke="currentColor" fill="none" />
+        </svg>
+      )}
+    </button>
+  );
 }
