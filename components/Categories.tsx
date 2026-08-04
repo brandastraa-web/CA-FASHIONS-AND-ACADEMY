@@ -3,6 +3,8 @@ const categories = [
   { name: "Traditional", emoji: "🥻" },
   { name: "Party Wear", emoji: "🎉" },
   { name: "Kids", emoji: "🧒" },
+  { name: "Blazers", emoji: "🤵" },
+  { name: "Sherwani", emoji: "👑" },
 ];
 
 export default function Categories() {

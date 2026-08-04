@@ -34,6 +34,16 @@ const categories = [
     description: "The rare, dramatic, unforgettable.",
     position: "100% center",
   },
+  {
+    name: "Blazers",
+    description: "Sharp, tailored, and unmistakably powerful.",
+    position: "17% center",
+  },
+  {
+    name: "Sherwani",
+    description: "Regal groom-wear with timeless grandeur.",
+    position: "33% center",
+  },
 ];
 
 export default function CategoryShowcase() {
